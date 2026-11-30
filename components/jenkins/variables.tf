@@ -49,3 +49,9 @@ variable "subscription_id" {
   description = "Subscription to run against"
   type        = string
 }
+
+variable "enable_courtfines_private_config_identity" {
+  description = "Create the dedicated Court Fines mapping-loader identity and scoped Azure access in PTL."
+  type        = bool
+  default     = false
+}
