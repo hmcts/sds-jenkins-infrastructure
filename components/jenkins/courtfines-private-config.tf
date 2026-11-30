@@ -6,8 +6,9 @@ locals {
 provider "azurerm" {
   alias                           = "courtfines_dev"
   subscription_id                 = local.courtfines_dev_subscription_id
-  resource_provider_registrations = "none"
+  resource_provider_registrations = var.enable_courtfines_private_config_identity ? "core" : "none"
   features {}
+  skip_provider_registration      = !var.enable_courtfines_private_config_identity
 }
 
 resource "azurerm_user_assigned_identity" "courtfines_private_config" {
