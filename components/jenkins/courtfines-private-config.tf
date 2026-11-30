@@ -3,12 +3,19 @@ locals {
   courtfines_dev_aks_id          = "/subscriptions/${local.courtfines_dev_subscription_id}/resourceGroups/ss-dev-00-rg/providers/Microsoft.ContainerService/managedClusters/ss-dev-00-aks"
 }
 
+terraform {
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = ">= 3.0"
+    }
+  }
+}
+
 provider "azurerm" {
-  alias                           = "courtfines_dev"
-  subscription_id                 = local.courtfines_dev_subscription_id
-  resource_provider_registrations = "none"
+  alias           = "courtfines_dev"
+  subscription_id = var.enable_courtfines_private_config_identity ? local.courtfines_dev_subscription_id : data.azurerm_client_config.current.subscription_id
   features {}
-  skip_provider_registration      = !var.enable_courtfines_private_config_identity
 }
 
 resource "azurerm_user_assigned_identity" "courtfines_private_config" {
