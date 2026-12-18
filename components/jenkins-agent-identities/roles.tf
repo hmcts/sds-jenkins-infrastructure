@@ -66,3 +66,11 @@ resource "azurerm_role_assignment" "monitoring_reader" {
   role_definition_name = "Monitoring Reader"
   principal_id         = local.principal_id
 }
+
+resource "azurerm_role_assignment" "lock_operator" {
+  for_each = toset(var.lock_operator_resource_group_names)
+
+  scope                = "/subscriptions/${var.subscription_id}/resourceGroups/${each.value}"
+  role_definition_name = "Resource Lock Operator"
+  principal_id         = local.principal_id
+}

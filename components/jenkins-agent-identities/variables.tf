@@ -96,3 +96,9 @@ variable "alerts_subscription_id" {
   type        = string
   default     = "6c4d2513-a873-41b4-afdd-b05a33206631"
 }
+
+variable "lock_operator_resource_group_names" {
+  description = "Resource groups in subscription_id where the identity may read and delete management locks, for pipelines that remove a lock before deploying."
+  type        = list(string)
+  default     = []
+}
