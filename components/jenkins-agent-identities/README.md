@@ -8,6 +8,7 @@ This component manages one Jenkins VM-agent managed identity per SDS environment
 - `Private DNS Zone Contributor` on the shared private DNS resource group
 - `Cosmos DB Built-in Data Contributor` on the pipeline metrics account
 - Membership of `DTS Directory Readers` for AzureAD lookups during Terraform runs
+- `Resource Lock Operator` (custom role: read and delete locks only) on each resource group in `lock_operator_resource_group_names`, for pipelines that remove a resource lock before deploying (e.g. `pip-ss-stg-rg` and `pip-ss-prod-rg` for pip-shared-infrastructures). The locks are re-created by the [azure-resource-locks](https://github.com/hmcts/azure-resource-locks) automation.
 
 `User Access Administrator` is intentionally not included so the impact can be tested separately.
 
